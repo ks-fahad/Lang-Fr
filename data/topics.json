@@ -1,0 +1,137 @@
+[
+    {
+        "id": "greetings",
+        "name": "Greetings",
+        "nameFrench": "Salutations",
+        "icon": "hand",
+        "description": "Greetings, introductions and polite expressions",
+        "order": 1,
+        "timeSpent": 0
+    },
+    {
+        "id": "personalLife",
+        "name": "Personal Life",
+        "nameFrench": "Vie personnelle",
+        "icon": "user",
+        "description": "Personal information, family, friends and relationships",
+        "order": 2,
+        "timeSpent": 0
+    },
+    {
+        "id": "food",
+        "name": "Food & Drinks",
+        "nameFrench": "Nourriture et boissons",
+        "icon": "utensils",
+        "description": "Food, drinks, meals, cooking and ordering at restaurants",
+        "order": 3,
+        "timeSpent": 0
+    },
+    {
+        "id": "home",
+        "name": "Home & Living",
+        "nameFrench": "Maison et vie quotidienne",
+        "icon": "house",
+        "description": "Homes, rooms, furniture and household activities",
+        "order": 4,
+        "timeSpent": 0
+    },
+    {
+        "id": "dailyRoutine",
+        "name": "Daily Routine & Time",
+        "nameFrench": "Routine quotidienne et temps",
+        "icon": "clock",
+        "description": "Daily activities, schedules, dates, days and time",
+        "order": 5,
+        "timeSpent": 0
+    },
+    {
+        "id": "shopping",
+        "name": "Shopping & Money",
+        "nameFrench": "Achats et argent",
+        "icon": "shopping-bag",
+        "description": "Shopping, clothes, prices, money and payments",
+        "order": 6,
+        "timeSpent": 0
+    },
+    {
+        "id": "travel",
+        "name": "Travel & Transport",
+        "nameFrench": "Voyages et transports",
+        "icon": "plane",
+        "description": "Travel, transportation, holidays and directions",
+        "order": 7,
+        "timeSpent": 0
+    },
+    {
+        "id": "places",
+        "name": "Places & Environment",
+        "nameFrench": "Lieux et environnement",
+        "icon": "map-pin",
+        "description": "Cities, countries, nature, weather and locations",
+        "order": 8,
+        "timeSpent": 0
+    },
+    {
+        "id": "health",
+        "name": "Health & Body",
+        "nameFrench": "Santé et corps humain",
+        "icon": "heart-pulse",
+        "description": "Body parts, health, illnesses, symptoms and wellbeing",
+        "order": 9,
+        "timeSpent": 0
+    },
+    {
+        "id": "education",
+        "name": "Education & Learning",
+        "nameFrench": "Éducation et apprentissage",
+        "icon": "graduation-cap",
+        "description": "School, studies, classroom vocabulary and learning",
+        "order": 10,
+        "timeSpent": 0
+    },
+    {
+        "id": "work",
+        "name": "Work & Professions",
+        "nameFrench": "Travail et professions",
+        "icon": "briefcase",
+        "description": "Jobs, professions, workplaces and professional life",
+        "order": 11,
+        "timeSpent": 0
+    },
+    {
+        "id": "hobbies",
+        "name": "Hobbies & Entertainment",
+        "nameFrench": "Loisirs et divertissement",
+        "icon": "music",
+        "description": "Sports, hobbies, music, movies and free-time activities",
+        "order": 12,
+        "timeSpent": 0
+    },
+    {
+        "id": "clothing",
+        "name": "Clothing & Appearance",
+        "nameFrench": "Vêtements et apparence",
+        "icon": "shirt",
+        "description": "Clothes, accessories, colors and physical appearance",
+        "order": 13,
+        "timeSpent": 0
+    },
+    {
+        "id": "socialLife",
+        "name": "Social & Cultural Life",
+        "nameFrench": "Vie sociale et culturelle",
+        "icon": "users",
+        "description": "Social interactions, celebrations, traditions and culture",
+        "order": 14,
+        "timeSpent": 0
+    },
+    {
+        "id": "languageBasics",
+        "name": "Language Basics",
+        "nameFrench": "Bases de la langue",
+        "icon": "book-open",
+        "description": "Vocabulary, grammar, pronunciation, reading, writing and listening",
+        "order": 15,
+        "timeSpent": 0
+    }
+]
