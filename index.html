@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>French → English Learner</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+    <div class="overlay-mobile" id="mobileOverlay"></div>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h1>🇫🇷 <span>My LangFr</span></h1>
+            <p>Sentences + Voice</p>
+        </div>
+        <div class="topics-section">
+            <div class="section-label">Navigate</div>
+            <div class="nav-item" id="navAll" data-view="all">📋 All sentences</div>
+            <div class="section-label" style="margin-top:0.75rem;">Topics</div>
+            <ul class="topic-list" id="topicList"></ul>
+            <!-- 
+            hide add topic 
+            <button class="add-topic-btn" id="addTopicBtn">+ Add topic</button> -->
+        </div>
+        <div class="stats-panel">
+            <div class="stats-title">Learning stats</div>
+            <div class="total-time" id="totalTime">0<span> min</span></div>
+            <div class="dates-info" id="datesInfo">No learning days yet</div>
+            <div class="section-label" style="padding-left:0; margin-bottom:0.5rem;">Time by topic
+                <button class="arrow-btn" id="toggleTimeTopics" onclick="toggleTimeTopics()"
+                    aria-label="Collapse section"></button>
+            </div>
+            <div class="bar-chart" id="barChart" style="display: none;"></div>
+        </div>
+    </aside>
+    <main class="main">
+        <header class="main-header">
+            <div style="display:flex; align-items:center; gap:0.75rem;">
+                <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+                <h2 id="currentTopicName">All sentences</h2>
+            </div>
+            <div class="header-meta">
+                <div class="live-timer" id="liveTimer" style="display:none;">
+                    <span id="liveTimerValue">0:00</span> learning
+                </div>
+                <span id="topicTimeSpent">—</span>
+            </div>
+        </header>
+        <div class="content">
+            <div class="view active" id="listView">
+                <div class="add-form" id="topicDetails"></div>
+                <div class="add-form" id="addForm" style="display:none;">
+                    <h3 id="addFormHeading">➕ Add French sentence(s)</h3>
+                    <p class="form-hint">
+                        Type one or more French sentences (one per line). Choose the tag (Informal / Formal),
+                        then they will be translated automatically. Click any sentence for details & voices.
+                    </p>
+                    <div class="form-controls">
+                        <div class="tag-select" id="selectTags">
+                            <button type="button" class="tag-option informal active" data-tag="informal">Informal
+                                (tu)</button>
+                            <button type="button" class="tag-option formal" data-tag="formal">Formal (vous)</button>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <input type="text" id="frenchInput" placeholder="Ex: Comment ça va ?">
+                        <button class="btn btn-primary" id="addSentenceBtn">Translate & Add</button>
+                    </div>
+                    <div class="status-msg" id="statusMsg"></div>
+                </div>
+                <div class="sentences-header">
+                    <div>
+                        <h3 id="listTitle">Sentences</h3>
+                        <span class="sentence-count" id="sentenceCount">0 sentences</span>
+                    </div>
+                    <div class="filter-row" id="filterRow">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="informal">Informal</button>
+                        <button class="filter-btn" data-filter="formal">Formal</button>
+                    </div>
+                    <div class="filter-row" id="vocub-tags" style="display: none;"></div>
+                </div>
+                <div class="sentence-list" id="sentenceList">
+                    <div class="empty-state">
+                        <div style="font-size:2rem;">📚</div>
+                        <p>Select a topic or open “All sentences”, then add French sentences.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="view" id="detailView">
+                <div class="detail-header">
+                    <button class="back-btn" id="backBtn" title="Back">←</button>
+                    <div class="detail-title">
+                        <h2 id="detailHeading">Sentence</h2>
+                        <p id="detailSub">—</p>
+                    </div>
+                </div>
+                <div class="detail-meta-grid">
+                    <div class="meta-box">
+                        <h4>Times checked</h4>
+                        <div class="check-count-display" id="checkCountDisplay">0 <span>times</span></div>
+                        <p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.35rem;" id="lastCheckedInfo">
+                            Never opened</p>
+                    </div>
+                    <div class="meta-box">
+                        <h4>Your notes</h4>
+                        <textarea class="notes-area" id="notesArea"
+                            placeholder="Add personal notes, mnemonic, context…"></textarea>
+                        <div class="detail-actions">
+                            <button class="btn btn-primary btn-sm" id="saveNotesBtn">Save notes</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="detail-card" id="detailCard"></div>
+                <div style="margin-top:1rem;">
+                    <button class="btn btn-ghost" id="deleteFromDetailBtn"
+                        style="color:var(--danger);border-color:rgba(239,68,68,0.3);">Delete sentence</button>
+                </div>
+            </div>
+        </div>
+    </main>
+    <div class="modal-overlay" id="topicModal">
+        <div class="modal">
+            <h3>New topic</h3>
+            <input type="text" id="newTopicInput" placeholder="Topic name: e.g. Greetings, Food…">
+            <input type="text" id="newTopicIcon" placeholder="Icon name">
+            <input type="text" id="newTopicDescription" placeholder="Description about topic">
+            <div class="modal-actions">
+                <button class="btn btn-ghost" id="cancelTopicBtn">Cancel</button>
+                <button class="btn btn-primary" id="confirmTopicBtn">Create</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="./js/storage.js"></script>
+    <script src="./js/audio.js"></script>
+    <script src="./js/translation.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
