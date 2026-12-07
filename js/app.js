@@ -106,10 +106,18 @@ async function showDetailView(sentenceId) {
             <div class="lang-text">${escapeHtml(s.english)}</div>
           </div>
         </div>
+        
+        <div class="lang-block" style="margin-top:0.5rem; background: black; padding:0.5rem; border-radius:4px;">
+            <div class="lang-label">French Pronunciation</div>
+            <div class="lang-text" style="font-size:0.8rem;"><i class="fa-solid fa-volume-high"></i> ${escapeHtml(s.pronunciation_bn || '')}</div>
+        </div>
+
+        <!--
         <div class="voice-btns">
           <button class="voice-btn male" data-text="${escapeAttr(s.french)}" data-gender="male">♂ Male voice</button>
           <button class="voice-btn female" data-text="${escapeAttr(s.french)}" data-gender="female">♀ Female voice</button>
         </div>
+        -->
       `;
     document.getElementById('detailCard').querySelectorAll('.voice-btn').forEach(btn => {
         btn.addEventListener('click', e => {
@@ -126,6 +134,7 @@ function renderTopics() {
         const li = document.createElement('li');
         li.className = 'topic-item' + (!viewingAll && t.id === currentTopicId ? ' active' : '');
         li.innerHTML = `
+          ${getIcon(t.icon)}
           <span class="topic-name">${escapeHtml(t.name)}</span>
           <span class="topic-time">${formatTime(t.timeSpent || 0)}</span>
         `;
@@ -227,8 +236,9 @@ function renderSentences() {
             </div>
             <div class="card-preview">
               <div class="card-preview-text">
-                <div class="card-preview-fr">${escapeHtml(s.french)}</div>
-                <div class="card-preview-en">${escapeHtml(s.english)}</div>
+                <div class="card-preview-fr"><i class="fa-solid fa-globe"></i> ${escapeHtml(s.french)}</div>
+                <div class="card-preview-en"><i class="fa-solid fa-language"></i> ${escapeHtml(s.english)}</div>
+                <div class="card-preview-bn"><i class="fa-solid fa-volume-high"></i> ${escapeHtml(s.pronunciation_bn || '')}</div>
               </div>
               <div class="card-preview-meta">
                 <span class="check-badge">${s.checkCount || 0}x</span>
@@ -366,7 +376,6 @@ function filterEventListener() {
     currentFilterBlocks.querySelectorAll('.filter-btn').forEach(btn => {
         btn.addEventListener('click', () => {
             currentFilter = btn.dataset.filter;
-            console.log('Filter changed to:', currentFilter);
             updateFilterButtons();
             renderSentences();
         });
