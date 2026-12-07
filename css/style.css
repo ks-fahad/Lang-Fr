@@ -29,6 +29,7 @@ body {
     background: var(--bg);
     color: var(--text);
     min-height: 100vh;
+    width: 100%;
     display: flex;
     overflow-x: hidden;
 }
@@ -260,6 +261,11 @@ body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+
+    width: calc(100% - var(--sidebar-w));
+    max-width: calc(100% - var(--sidebar-w));
+    min-width: 0;
+    margin-left: var(--sidebar-w);
 }
 
 .main-header {
@@ -564,7 +570,7 @@ body {
     border-radius: 999px;
 }
 
-.tag-badge[class*=" "]  {
+.tag-badge[class*=" "] {
     background: rgba(52, 211, 153, 0.15);
     color: white;
 }
@@ -611,6 +617,14 @@ body {
 
 .card-preview-en {
     font-size: 0.9rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.card-preview-bn {
+    margin-top: 0.2rem;
+    font-size: 0.7rem;
     color: var(--text-muted);
     white-space: nowrap;
     overflow: hidden;
